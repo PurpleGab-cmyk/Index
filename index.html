@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Profesional | Gabriela Justiniano C.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #F0EBE3; /* Alabaster */
+            --bg-nav: #E4DCCF;
+            --text-dark: #333a3d; /* Darker Slate Gray for better contrast */
+            --accent: #4A7C59; /* Viridian Green */
+            --border-light: #d1ccc0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+        }
+        .timeline-item-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, margin-top 0.5s ease-in-out;
+        }
+        .timeline-item-content.open {
+            max-height: 500px; /* Adjust as needed */
+            margin-top: 0.75rem;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="bg-[var(--bg-nav)] sticky top-0 z-50 shadow-md">
+        <nav class="container mx-auto px-6 py-4">
+            <ul class="flex justify-center space-x-4 md:space-x-8">
+                <li><a href="#perfil" class="nav-link text-[var(--text-dark)] hover:text-[var(--accent)] font-medium">Perfil</a></li>
+                <li><a href="#experiencia" class="nav-link text-[var(--text-dark)] hover:text-[var(--accent)] font-medium">Experiencia</a></li>
+                <li><a href="#portafolio" class="nav-link text-[var(--text-dark)] hover:text-[var(--accent)] font-medium">Portafolio</a></li>
+                <li><a href="#habilidades" class="nav-link text-[var(--text-dark)] hover:text-[var(--accent)] font-medium">Habilidades</a></li>
+                <li><a href="#contacto" class="nav-link text-[var(--text-dark)] hover:text-[var(--accent)] font-medium">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="hero" class="text-center py-16 px-4">
+            <h1 class="text-4xl md:text-5xl font-bold text-[var(--text-dark)]">Gabriela Justiniano C.</h1>
+            <p class="text-xl md:text-2xl text-gray-600 mt-2">Abogada y Especialista en Legal Design</p>
+            <div class="mt-6 flex justify-center items-center space-x-6 text-gray-600">
+                 <a href="https://www.linkedin.com/in/gabrielajustiniano/" target="_blank" class="flex items-center hover:text-[var(--accent)] transition-colors">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    LinkedIn
+                </a>
+                 <a href="https://www.instagram.com/soygabrielaw/" target="_blank" class="flex items-center hover:text-[var(--accent)] transition-colors">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.012 3.584-.07 4.85c-.148 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.85s.012-3.584.07-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.947s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/></svg>
+                    Instagram
+                </a>
+            </div>
+        </section>
+
+        <div class="bg-white/50 backdrop-blur-sm rounded-xl shadow-lg p-6 md:p-10">
+
+            <section id="perfil" class="mb-16 scroll-mt-24">
+                <h2 class="text-3xl font-bold text-center text-[var(--text-dark)] mb-8">Perfil Profesional</h2>
+                <p class="text-center max-w-3xl mx-auto text-lg leading-relaxed text-gray-700">
+                    Abogada con una misión clara: hacer el derecho más accesible y humano. Mi pasión por la creatividad me llevó a especializarme en <strong>Legal Design</strong>, utilizando la empatía y el pensamiento visual para transformar la complejidad legal en soluciones claras y efectivas. Busco unirme a un proyecto innovador donde pueda aplicar mi método de trabajo para crear contenido, gestionar proyectos y ser la co-creadora que ayude a democratizar el conocimiento jurídico.
+                </p>
+            </section>
+
+            <hr class="my-12 border-[var(--border-light)]">
+
+            <section id="experiencia" class="mb-16 scroll-mt-24">
+                <h2 class="text-3xl font-bold text-center text-[var(--text-dark)] mb-12">Experiencia Profesional</h2>
+                <div class="relative max-w-3xl mx-auto">
+                    <div class="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 h-full w-0.5 bg-[var(--border-light)]"></div>
+                    <div id="timeline-container" class="space-y-8">
+                    </div>
+                </div>
+            </section>
+
+            <hr class="my-12 border-[var(--border-light)]">
+
+             <section id="portafolio" class="mb-16 scroll-mt-24">
+                <h2 class="text-3xl font-bold text-center text-[var(--text-dark)] mb-12">Portafolio de Iniciativas</h2>
+                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                     <div class="bg-white p-6 rounded-lg shadow-md transition-transform transform hover:-translate-y-1 border border-gray-200">
+                        <h3 class="text-lg font-bold text-[var(--text-dark)]">Divulgación Jurídica</h3>
+                        <p class="text-md text-gray-600 mt-2">Creación y ejecución de charla sobre "Propiedad Intelectual y Tatuajes" para audiencias no especializadas, traduciendo conceptos complejos en conocimiento práctico.</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md transition-transform transform hover:-translate-y-1 border border-gray-200">
+                        <h3 class="text-lg font-bold text-[var(--text-dark)]">Investigación Aplicada</h3>
+                        <p class="text-md text-gray-600 mt-2">Colaboración en proyecto FONDECYT, desarrollando habilidades de análisis profundo y síntesis, claves para crear contenido riguroso y de calidad.</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md transition-transform transform hover:-translate-y-1 border border-gray-200">
+                        <h3 class="text-lg font-bold text-[var(--text-dark)]">Liderazgo y Reconocimiento</h3>
+                        <p class="text-md text-gray-600 mt-2">Reconocida con el Premio Centro de Exalumnos de Derecho por destacada participación extracurricular y rol como representante estudiantil.</p>
+                    </div>
+                 </div>
+            </section>
+
+            <hr class="my-12 border-[var(--border-light)]">
+
+            <section id="habilidades" class="mb-16 scroll-mt-24">
+                <h2 class="text-3xl font-bold text-center text-[var(--text-dark)] mb-12">Habilidades y Formación</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <div>
+                        <h3 class="text-xl font-semibold text-center text-gray-700 mb-6">Competencias Clave</h3>
+                        <div class="mb-8">
+                            <h4 class="text-lg font-semibold text-gray-700 mb-3">Habilidades Profesionales</h4>
+                            <div id="tech-skills-container" class="flex flex-wrap justify-center gap-3"></div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-700 mb-3">Habilidades Interpersonales</h4>
+                            <div id="soft-skills-container" class="flex flex-wrap justify-center gap-3"></div>
+                        </div>
+                         <div class="mt-8">
+                            <h3 class="text-xl font-semibold text-center text-gray-700 mb-4">Dominio de Idiomas</h3>
+                            <div class="chart-container">
+                                <canvas id="languagesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-center text-gray-700 mb-6">Educación y Cursos</h3>
+                        <div id="education-container" class="space-y-4"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <section id="contacto" class="text-center py-16 px-4 mt-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-[var(--text-dark)]">Iniciemos una Conversación</h2>
+            <p class="text-lg max-w-2xl mx-auto mt-4 text-gray-600">Estoy lista para aportar mi visión y mi experiencia a su proyecto. Conversemos sobre cómo podemos construir, juntos, el futuro del derecho.</p>
+            <div class="mt-8 flex justify-center gap-4">
+                <a href="mailto:gabrielapazjc@gmail.com" class="inline-block bg-[var(--accent)] text-white font-bold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity">Enviar Correo</a>
+                <a href="#" id="download-cv" class="inline-block bg-white text-[var(--text-dark)] font-bold py-3 px-8 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors">Descargar CV (PDF)</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[var(--bg-nav)] mt-16 py-8">
+        <div class="container mx-auto text-center text-gray-600">
+            <p>&copy; 2025 Gabriela Justiniano C.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const experienceData = [
+                { date: '2024 - Hoy', title: 'Asesora Jurídica', details: 'Asesoría en propiedad industrial a startups y centros de innovación. Colaboración en áreas civil, comercial y laboral.' },
+                { date: '2020 - 2023', title: 'Procuradora', details: 'Práctica en derecho civil, tributario y asesorías en propiedad intelectual.' },
+                { date: '2019 - 2020', title: 'Procuradora Civil y Comercial', company: 'Del Fierro y Caballero Abogados', details: 'Práctica en procedimientos concursales de liquidación y contratos en general.' },
+                { date: '2017 - 2020', title: 'Ayudante de Investigación', company: 'FONDECYT regular N°11171164', details: 'Colaboración en el proyecto "Fe pública y documentos mercantiles".' }
+            ];
+
+            const educationData = [
+                { title: 'Abogada y Licenciada en CC.JJ.SS.', institution: 'Universidad de Valparaíso' },
+                { title: 'Curso de Protección de Datos Personales', institution: 'Fundación Escuela de Derecho UV' },
+                { title: 'Curso de Propiedad Intelectual', institution: 'Universidad del Desarrollo' },
+                { title: 'Curso de Litigación Tributaria Civil', institution: 'Universidad Adolfo Ibáñez' }
+            ];
+
+            const techSkills = ['Legal Design', 'Visual Thinking', 'Investigación Jurídica', 'Gestión de Proyectos', 'Asesoría a Startups'];
+            const softSkills = ['Proactividad', 'Empatía', 'Trabajo en Equipo', 'Organización', 'Alta Capacidad de Aprendizaje'];
+
+            // Timeline rendering
+            const timelineContainer = document.getElementById('timeline-container');
+            experienceData.forEach((item) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item relative md:w-1/2 md:ml-auto md:pl-8';
+                if (experienceData.indexOf(item) % 2 === 0) {
+                    timelineItem.classList.add('md:self-start', 'md:mr-auto', 'md:ml-0', 'md:pr-8', 'md:text-right');
+                    timelineItem.style.left = '0';
+                } else {
+                    timelineItem.style.left = 'calc(50% - 1rem)';
+                }
+
+                timelineItem.innerHTML = `
+                    <div class="absolute left-2.5 md:left-auto md:right-2.5 w-4 h-4 bg-[var(--accent)] rounded-full mt-1.5 -translate-x-1/2 md:translate-x-1/2"></div>
+                    <div class="bg-white p-4 rounded-lg shadow-md border border-gray-200 cursor-pointer timeline-item-header">
+                        <time class="text-sm font-semibold text-[var(--accent)]">${item.date}</time>
+                        <h3 class="text-lg font-bold mt-1 text-gray-800">${item.title}</h3>
+                        ${item.company ? `<p class="text-sm text-gray-500">${item.company}</p>` : ''}
+                        <div class="timeline-item-content mt-2">
+                            <p class="text-gray-600 text-left">${item.details}</p>
+                        </div>
+                    </div>
+                `;
+                timelineContainer.appendChild(timelineItem);
+            });
+
+            document.querySelectorAll('.timeline-item-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    header.querySelector('.timeline-item-content').classList.toggle('open');
+                });
+            });
+
+            // Education rendering
+            const educationContainer = document.getElementById('education-container');
+            educationData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `bg-white p-4 rounded-lg shadow-sm border border-gray-200`;
+                card.innerHTML = `
+                    <h4 class="text-md font-bold text-gray-800">${item.title}</h4>
+                    <p class="text-sm text-gray-600">${item.institution}</p>
+                `;
+                educationContainer.appendChild(card);
+            });
+            
+            // Skills rendering
+            const createSkillTag = (skill) => `<span class="bg-[var(--bg-nav)] text-[var(--text-dark)] text-sm font-medium px-4 py-2 rounded-full">${skill}</span>`;
+            document.getElementById('tech-skills-container').innerHTML = techSkills.map(createSkillTag).join('');
+            document.getElementById('soft-skills-container').innerHTML = softSkills.map(createSkillTag).join('');
+            
+            // Chart.js rendering
+            const ctx = document.getElementById('languagesChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Español', 'Inglés', 'Portugués'],
+                    datasets: [{
+                        label: 'Nivel de Dominio',
+                        data: [100, 85, 75],
+                        backgroundColor: ['rgba(74, 124, 89, 0.7)', 'rgba(87, 108, 117, 0.7)', 'rgba(195, 195, 195, 0.7)'],
+                        borderColor: ['rgba(74, 124, 89, 1)', 'rgba(87, 108, 117, 1)', 'rgba(195, 195, 195, 1)'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                    scales: { x: { beginAtZero: true, max: 100, display: false }, y: { ticks: { font: { size: 14 } } } },
+                    plugins: { legend: { display: false }, tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let value = context.raw;
+                                if (value === 100) return 'Nativo';
+                                if (value >= 85) return 'Avanzado';
+                                if (value >= 75) return 'Intermedio-Alto';
+                                return '';
+                            }
+                        }
+                    }}
+                }
+            });
+
+            // Active nav link on scroll
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) { current = section.getAttribute('id'); }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active', 'text-[var(--accent)]');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active', 'text-[var(--accent)]');
+                    }
+                });
+            });
+
+             // Download CV Button
+            const downloadBtn = document.getElementById('download-cv');
+            downloadBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pdfPath = '#'; // IMPORTANT: Replace '#' with the path to your PDF
+                if (pdfPath === '#') {
+                    alert('Por favor, reemplace la ruta en el código para activar la descarga del CV en PDF.');
+                } else {
+                    const link = document.createElement('a');
+                    link.href = pdfPath;
+                    link.download = 'CV_Gabriela_Justiniano.pdf';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
